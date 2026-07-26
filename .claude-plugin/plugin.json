@@ -1,0 +1,20 @@
+{
+  "name": "signal-scout",
+  "version": "1.1.0",
+  "description": "Find, trace, and compare high-quality theories and implementations beyond popularity rankings.",
+  "author": {
+    "name": "onijizo",
+    "url": "https://github.com/onijizo"
+  },
+  "repository": "https://github.com/onijizo/signal-scout",
+  "homepage": "https://github.com/onijizo/signal-scout",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "prior-art",
+    "source-tracing",
+    "technology-selection",
+    "agent-skill"
+  ],
+  "skills": "./skills/"
+}

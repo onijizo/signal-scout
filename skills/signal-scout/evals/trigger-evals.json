@@ -1,0 +1,23 @@
+[
+  {"query": "○○について、存在する完成度の高い理論や実装を確認したい", "should_trigger": true},
+  {"query": "人気順では見つからない低露出の完成形を、根拠付きで探して", "should_trigger": true},
+  {"query": "この実装の源流とFork・再実装・派生を辿って", "should_trigger": true},
+  {"query": "Hugging FaceのbaseからGGUFまでの系譜を比較したい", "should_trigger": true},
+  {"query": "Build Groundingとして作る前に既存完成形を探して", "should_trigger": true},
+  {"query": "更新が止まった理論が完成なのか放置なのか評価して", "should_trigger": true},
+  {"query": "Xで見た概念の初出と一次資料を特定して", "should_trigger": true},
+  {"query": "Starではなく目的適合性と反証で技術選定して", "should_trigger": true},
+  {"query": "派生モデルで何が改善・劣化したか監査して", "should_trigger": true},
+  {"query": "quiet masterpiece候補を複数情報源から見つけて", "should_trigger": true},
+  {"query": "既知の3候補を同じ条件で比較監査して", "should_trigger": true},
+  {"query": "このREADMEを三行で要約して", "should_trigger": false},
+  {"query": "GitHubでstarが最も多いrepoを一つ教えて", "should_trigger": false},
+  {"query": "このコードのバグを直して", "should_trigger": false},
+  {"query": "今日の天気を調べて", "should_trigger": false},
+  {"query": "添付PDFを日本語に翻訳して", "should_trigger": false},
+  {"query": "既に選んだpackageのインストールコマンドだけ教えて", "should_trigger": false},
+  {"query": "この文章を校正して", "should_trigger": false},
+  {"query": "画像を生成して", "should_trigger": false},
+  {"query": "この単一論文の要点だけ説明して", "should_trigger": false},
+  {"query": "ダウンロード数順のランキングをそのまま出して", "should_trigger": false}
+]

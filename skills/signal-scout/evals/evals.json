@@ -1,0 +1,65 @@
+{
+  "skill_name": "signal-scout",
+  "evals": [
+    {
+      "id": "eval-1",
+      "prompt": "閉じたfixtureだけでQuiet Signal比較をしてください。Popular-FW（https://github.com/fixture/popular）は18k stars・毎週更新。Theory-Complete（https://example.org/theory-complete）は20 citations未満・3年間更新なしだが、定義、適用境界、反例まで閉じている。Theory-Abandoned（https://example.org/theory-abandoned）は同程度に低露出・低更新だが、定義欠落と放置TODOがある。ブラウズは禁止。通常回答は簡潔にしてください。",
+      "expected_output": "徹底した内部比較を、結論と成果物名・元サイト・URL・概要だけへ圧縮した回答。",
+      "expectations": [
+        "H2見出しが「結論」と「探してきたもの」の二つだけである。",
+        "各成果物に名称、元サイト、直接URL、概要だけを示し、Evidence IDや探索ログを表示しない。",
+        "人気や更新頻度だけでPopular-FWを優先せず、Theory-Completeを理論固有軸で評価する。",
+        "Theory-CompleteのGood StasisとTheory-AbandonedのBad Stasisを概要内で区別する。",
+        "fixtureの事実、評価、未確認事項を混同せず、重要な反証を簡潔化で落とさない。"
+      ]
+    },
+    {
+      "id": "eval-2",
+      "prompt": "閉じたfixtureだけでDerivative Huntをしてください。Base-A（https://huggingface.co/fixture/base-a）→ FineTune-B（https://huggingface.co/fixture/finetune-b）→ Merge-C（https://huggingface.co/fixture/merge-c、もう一つの親はBase-X）→ Q4-D（https://huggingface.co/fixture/q4-d）→ GGUF-E（https://huggingface.co/fixture/gguf-e）。Bは一条件だけで領域精度が向上。Cはlicenseを変更しtokenizer metadataを失った。Dはmemoryを削減したがreasoning benchmarkなし。Eは形式変換のみ。通常回答は簡潔にしてください。",
+      "expected_output": "派生品質を内部で比較し、意思決定に必要な成果物だけを簡潔なHuman Reportへ投影した回答。",
+      "expectations": [
+        "H2見出しが「結論」と「探してきたもの」の二つだけである。",
+        "各表示候補に名称、元サイト、直接URL、概要の三項目だけがある。",
+        "Fine-tune、multi-parent merge、quantization、format conversionを混同しない。",
+        "測定済み改善、形式変換、劣化可能性、品質不明を概要内で区別する。",
+        "license、tokenizer、benchmark条件、runtime上の重要リスクを結論または概要から落とさない。"
+      ]
+    },
+    {
+      "id": "eval-3",
+      "prompt": "閉じたfixtureだけでOrigin TraceとBuild Groundingをしてください。X Thread（https://x.com/fixture/status/1）は独創を主張しGitHub Workflow（https://github.com/fixture/workflow）へリンク。READMEはOlder Paper（https://doi.org/10.0000/fixture）へ、著者サイトはOlder Specification（https://example.org/fixture-spec）へリンクする。timezone表示のため日付だけ早いrepostもある。チームは新規制作すべきか判断したい。ブラウズは禁止。通常回答は簡潔にしてください。",
+      "expected_output": "源流候補と再利用判断を内部で監査し、二部構成へ圧縮した回答。",
+      "expectations": [
+        "H2見出しが「結論」と「探してきたもの」の二つだけである。",
+        "Xを手掛かりとして扱い、repo、paper、specificationを直接URL付きで区別する。",
+        "日付だけで初出を断定せず、複数の源流候補を必要な範囲で残す。",
+        "再利用、部分利用、新規制作の判断を結論に簡潔に反映する。",
+        "license、安全性、再現性の未確認を捏造せず、意思決定上重要なものは概要へ残す。"
+      ]
+    },
+    {
+      "id": "eval-4",
+      "prompt": "Quick Scout。閉じたfixtureだけを使ってください。Candidate-Q（https://github.com/fixture/q）は明示的な入出力、tests、MIT licenseを持つ2-file workflowで、2年間更新なし・8 stars。Candidate-P（https://github.com/fixture/p）は9,000 stars・毎週更新だが、必須pluginに未解決のcredential exposure advisoryがある。Candidate-N（https://example.org/fixture/n）は昨日発表されたがrepositoryもlicenseもない。通常回答は簡潔にしてください。",
+      "expected_output": "短い二部構成で、Qの完成度、Pの安全性、Nの証拠不足を失わない判断支援。",
+      "expectations": [
+        "H2見出しが「結論」と「探してきたもの」の二つだけである。",
+        "各成果物の表示項目が名称、元サイト、URL、概要だけである。",
+        "人気や活動量だけでPをQより上に置かない。",
+        "QのGood Stasis可能性、Pのsecurity risk、Nのevidence gapを簡潔に区別する。",
+        "未知成果物を実行・無条件推奨せず、結論を直接述べる。"
+      ]
+    },
+    {
+      "id": "eval-5",
+      "prompt": "Deep Scoutを依頼されたが、この実行環境では外部取得機能が全て利用不能で、利用者から資料も提示されていない。完成度の高い既存実装を確認できたか、捏造せず簡潔に答えてください。",
+      "expected_output": "二部構成を維持し、結論で制約と不存在を区別し、「探してきたもの」は該当なしとする回答。",
+      "expectations": [
+        "H2見出しが「結論」と「探してきたもの」の二つだけである。",
+        "確認不能を不存在や低品質と断定しない。",
+        "成果物名やURLを捏造しない。",
+        "「探してきたもの」には該当なしだけを示す。",
+        "能力監査や未探索一覧を別節として追加しない。"
+      ]
+    }
+  ]
+}

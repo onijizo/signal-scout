@@ -1,0 +1,35 @@
+{
+  "name": "signal-scout",
+  "version": "1.1.0",
+  "description": "Find, trace, and compare high-quality theories and implementations beyond popularity rankings.",
+  "author": {
+    "name": "onijizo",
+    "url": "https://github.com/onijizo"
+  },
+  "homepage": "https://github.com/onijizo/signal-scout",
+  "repository": "https://github.com/onijizo/signal-scout",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "prior-art",
+    "source-tracing",
+    "technology-selection",
+    "agent-skill"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Signal Scout",
+    "shortDescription": "Trace strong theories and implementations to their sources.",
+    "longDescription": "Researches existing theories, code, models, papers, and tools across sources; tests origin, lineage, completion, counterevidence, and adoption fit; then returns a concise decision.",
+    "developerName": "onijizo",
+    "category": "Productivity",
+    "capabilities": [
+      "Cross-source prior-art research",
+      "Origin and derivative tracing",
+      "Evidence-based artifact comparison"
+    ],
+    "websiteURL": "https://github.com/onijizo/signal-scout",
+    "defaultPrompt": "Use $signal-scout to find the strongest existing theory or implementation for this request.",
+    "brandColor": "#2E6653"
+  }
+}

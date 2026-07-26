@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/signal-scout/scout-run.schema.json",
+  "title": "Signal Scout Run",
+  "type": "object",
+  "required": ["schema_version", "run", "queries", "artifacts", "relations", "evidence", "assessments", "comparisons", "adoption_options", "coverage"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "run": {
+      "type": "object",
+      "required": ["scout_mode", "objective", "started_at", "retrieved_at", "capabilities", "stop_reason", "unknowns", "unsearched_areas"],
+      "properties": {
+        "scout_mode": {"enum": ["quick", "deep", "origin", "derivative", "quiet", "build_grounding", "comparative_audit"]},
+        "objective": {"type": "string", "minLength": 1},
+        "started_at": {"type": "string"},
+        "retrieved_at": {"type": "string"},
+        "capabilities": {"type": "object"},
+        "stop_reason": {"type": "string"},
+        "unknowns": {"type": "array", "items": {"type": "string"}},
+        "unsearched_areas": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "queries": {"type": "array", "items": {"type": "object"}},
+    "artifacts": {"type": "array", "items": {"$ref": "#/$defs/artifact"}},
+    "relations": {"type": "array", "items": {"$ref": "#/$defs/relation"}},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "assessments": {"type": "array", "items": {"$ref": "#/$defs/assessment"}},
+    "comparisons": {"type": "array", "items": {"type": "object"}},
+    "adoption_options": {"type": "array", "items": {"type": "object"}},
+    "coverage": {"type": "array", "items": {"type": "object"}}
+  },
+  "$defs": {
+    "missingState": {"enum": ["known", "unknown", "not_found", "not_applicable", "withheld"]},
+    "artifact": {
+      "type": "object",
+      "required": ["id", "name", "aliases", "artifact_types", "url", "platform", "authors", "published_at", "updated_at", "version", "declared_purpose", "license", "dependencies", "popularity_signals", "inspection_status", "evidence_ids", "uncertainties"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "aliases": {"type": "array", "items": {"type": "string"}},
+        "artifact_types": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "url": {"type": ["string", "null"]},
+        "platform": {"type": "string"},
+        "authors": {"type": "array", "items": {"type": "string"}},
+        "published_at": {"type": ["string", "null"]},
+        "updated_at": {"type": ["string", "null"]},
+        "version": {"type": ["string", "null"]},
+        "declared_purpose": {"type": ["string", "null"]},
+        "license": {"type": ["string", "null"]},
+        "dependencies": {"type": "array"},
+        "popularity_signals": {"type": "object"},
+        "inspection_status": {"type": "string"},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "uncertainties": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "relation": {
+      "type": "object",
+      "required": ["id", "source_artifact_id", "target_artifact_id", "relation_type", "status", "changes", "change_purpose", "inherited", "lost", "quality_effects", "evidence_ids", "uncertainty"],
+      "properties": {
+        "id": {"type": "string"},
+        "source_artifact_id": {"type": "string"},
+        "target_artifact_id": {"type": "string"},
+        "relation_type": {"type": "string"},
+        "status": {"enum": ["confirmed", "supported", "inferred", "unknown", "contradicted"]},
+        "changes": {"type": "array"},
+        "change_purpose": {"type": ["string", "null"]},
+        "inherited": {"type": "array"},
+        "lost": {"type": "array"},
+        "quality_effects": {"type": "object"},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "uncertainty": {"type": "array"}
+      },
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["id", "source_url", "source_class", "status", "retrieved_at", "published_at", "claim", "locator", "quote_or_summary", "confidence", "contradicts", "limitations"],
+      "properties": {
+        "id": {"type": "string"},
+        "source_url": {"type": "string", "minLength": 1},
+        "source_class": {"enum": ["primary", "official_author", "reproducible_measurement", "independent_validation", "expert_assessment", "user_report", "popularity_signal", "secondary_summary"]},
+        "status": {"enum": ["confirmed", "supported", "inferred", "unknown", "contradicted"]},
+        "retrieved_at": {"type": "string"},
+        "published_at": {"type": ["string", "null"]},
+        "claim": {"type": "string", "minLength": 1},
+        "locator": {"type": ["string", "null"]},
+        "quote_or_summary": {"type": ["string", "null"]},
+        "confidence": {"enum": ["high", "medium", "low", "unknown"]},
+        "contradicts": {"type": "array", "items": {"type": "string"}},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "assessment": {
+      "type": "object",
+      "required": ["id", "artifact_id", "purpose", "applied_types", "axis", "rating", "reasoning", "evidence_ids", "confidence", "unknowns", "not_applicable_reason", "comparison_conditions"],
+      "properties": {
+        "id": {"type": "string"},
+        "artifact_id": {"type": "string"},
+        "purpose": {"type": "string"},
+        "applied_types": {"type": "array", "items": {"type": "string"}},
+        "axis": {"type": "string"},
+        "rating": {"enum": ["strong", "adequate", "mixed", "weak", "unknown", "not_applicable"]},
+        "reasoning": {"type": "string"},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "confidence": {"enum": ["high", "medium", "low", "unknown"]},
+        "unknowns": {"type": "array", "items": {"type": "string"}},
+        "not_applicable_reason": {"type": ["string", "null"]},
+        "comparison_conditions": {"type": "object"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

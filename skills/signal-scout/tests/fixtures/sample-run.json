@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "run": {
+    "scout_mode": "derivative",
+    "objective": "Compare a quiet original and a derivative without using popularity as quality.",
+    "started_at": "2026-07-26T00:00:00Z",
+    "retrieved_at": "2026-07-26T00:10:00Z",
+    "capabilities": {"web": "fixture", "execution": false},
+    "stop_reason": "The source and one counterexample loop converged.",
+    "unknowns": ["No independent benchmark"],
+    "unsearched_areas": ["Deleted posts"]
+  },
+  "queries": [{"query": "quiet original exact phrase", "source": "fixture"}],
+  "artifacts": [
+    {
+      "id": "art-base", "name": "Quiet Base", "aliases": [], "artifact_types": ["model"],
+      "url": "https://example.test/base/", "platform": "fixture", "authors": ["A"],
+      "published_at": "2024-01-01", "updated_at": null, "version": "1",
+      "declared_purpose": "Base", "license": "MIT", "dependencies": [],
+      "popularity_signals": {"likes": 2}, "inspection_status": "static_fixture",
+      "evidence_ids": ["ev-base"], "uncertainties": []
+    },
+    {
+      "id": "art-child", "name": "Child", "aliases": [], "artifact_types": ["model"],
+      "url": "https://example.test/child", "platform": "fixture", "authors": ["B"],
+      "published_at": "2024-02-01", "updated_at": null, "version": "1",
+      "declared_purpose": "Quantized derivative", "license": "MIT", "dependencies": [],
+      "popularity_signals": {"likes": 200}, "inspection_status": "static_fixture",
+      "evidence_ids": ["ev-child"], "uncertainties": ["quality impact unmeasured"]
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1", "source_artifact_id": "art-base", "target_artifact_id": "art-child",
+      "relation_type": "quantized_from", "status": "confirmed", "changes": ["quantized"],
+      "change_purpose": "smaller runtime", "inherited": ["architecture"], "lost": [],
+      "quality_effects": {"size": "improved", "reasoning": "unknown"}, "evidence_ids": ["ev-child"],
+      "uncertainty": ["No capability benchmark"]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-base", "source_url": "https://example.test/base", "source_class": "primary",
+      "status": "confirmed", "retrieved_at": "2026-07-26T00:05:00Z", "published_at": "2024-01-01",
+      "claim": "This is the original base.", "locator": "metadata", "quote_or_summary": "fixture",
+      "confidence": "high", "contradicts": [], "limitations": []
+    },
+    {
+      "id": "ev-child", "source_url": "https://example.test/child", "source_class": "primary",
+      "status": "confirmed", "retrieved_at": "2026-07-26T00:06:00Z", "published_at": "2024-02-01",
+      "claim": "The child declares the base and quantizer.", "locator": "metadata",
+      "quote_or_summary": "fixture", "confidence": "high", "contradicts": [],
+      "limitations": ["Self-description does not prove quality"]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "as-1", "artifact_id": "art-base", "purpose": "trace lineage",
+      "applied_types": ["model"], "axis": "source proximity", "rating": "strong",
+      "reasoning": "The fixture links the original metadata.", "evidence_ids": ["ev-base"],
+      "confidence": "high", "unknowns": [], "not_applicable_reason": null,
+      "comparison_conditions": {"runtime": "not compared"}
+    }
+  ],
+  "comparisons": [],
+  "adoption_options": [{"artifact_id": "art-base", "connection": "use_as_source", "conditions": ["verify real license"]}],
+  "coverage": [{"source": "fixture", "status": "searched"}]
+}

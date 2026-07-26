@@ -1,0 +1,54 @@
+name: Bug report
+description: Report incorrect triggering, research behavior, output, installation, or tooling.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include secrets, private source content, or security vulnerabilities here.
+        Use private vulnerability reporting for security-sensitive reports.
+  - type: dropdown
+    id: host
+    attributes:
+      label: Host
+      options:
+        - Claude Code
+        - Codex CLI
+        - Codex app
+        - Other Agent Skills host
+        - Bundled Python utility
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Signal Scout version
+      placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Minimal non-sensitive prompt or input
+      description: Remove private names, URLs, credentials, and proprietary content.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: retrieval
+    attributes:
+      label: Retrieval capabilities and relevant logs
+      description: State whether web search, browser, or APIs were available. Redact secrets.

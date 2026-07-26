@@ -1,0 +1,23 @@
+{
+  "name": "signal-scout",
+  "owner": {
+    "name": "onijizo",
+    "url": "https://github.com/onijizo"
+  },
+  "description": "Official marketplace for Signal Scout.",
+  "plugins": [
+    {
+      "name": "signal-scout",
+      "source": "./",
+      "description": "Find, trace, and compare high-quality theories and implementations beyond popularity rankings.",
+      "version": "1.1.0",
+      "category": "research",
+      "keywords": [
+        "research",
+        "prior-art",
+        "source-tracing",
+        "technology-selection"
+      ]
+    }
+  ]
+}
